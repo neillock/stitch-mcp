@@ -1,5 +1,6 @@
 import type { StitchToolClient, Stitch } from '@google/stitch-sdk';
 import { downloadText } from '../../../ui/copy-behaviors/clipboard.js';
+import { structureUrl } from '../../../lib/utils/url.js';
 import type { VirtualTool } from '../spec.js';
 
 export const getScreenCodeTool: VirtualTool = {
@@ -42,6 +43,7 @@ export const getScreenCodeTool: VirtualTool = {
       screenId: screen.screenId,
       projectId: screen.projectId,
       htmlContent,
+      codeUrl: structureUrl(await screen.getHtml().catch(() => null)),
     };
   },
 };

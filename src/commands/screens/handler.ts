@@ -1,12 +1,14 @@
 import type { Stitch } from '@google/stitch-sdk';
 import pLimit from 'p-limit';
+import { structureUrl, type StructuredUrl } from '../../lib/utils/url.js';
 
 interface Screen {
   screenId: string;
   title: string;
   hasCode: boolean;
-  codeUrl: string | null;
+  codeUrl: StructuredUrl | null;
   hasImage: boolean;
+  imageUrl: StructuredUrl | null;
 }
 
 type ScreensResult = {
@@ -36,12 +38,13 @@ export class ScreensHandler {
           screenId: s.screenId,
           title: s.title ?? s.screenId,
           hasCode: codeUrl !== null,
-          codeUrl,
+          codeUrl: structureUrl(codeUrl),
           hasImage: imageUrl !== null,
+          imageUrl: structureUrl(imageUrl),
         };
       })));
 
-      const sorted = mapped.sort((a, b) => {
+      const sorted = mapped.sort((a: Screen, b: Screen) => {
         if (a.hasCode !== b.hasCode) return a.hasCode ? -1 : 1;
         return a.title.localeCompare(b.title);
       });

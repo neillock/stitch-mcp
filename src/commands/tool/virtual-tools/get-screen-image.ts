@@ -1,4 +1,5 @@
 import type { StitchToolClient, Stitch } from '@google/stitch-sdk';
+import { structureUrl } from '../../../lib/utils/url.js';
 import type { VirtualTool } from '../spec.js';
 
 export const getScreenImageTool: VirtualTool = {
@@ -44,6 +45,7 @@ export const getScreenImageTool: VirtualTool = {
       screenId: screen.screenId,
       projectId: screen.projectId,
       imageContent,
+      imageUrl: structureUrl(await screen.getImage().catch(() => null)),
     };
   },
 };
